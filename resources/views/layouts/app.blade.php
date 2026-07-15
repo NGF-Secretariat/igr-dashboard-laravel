@@ -75,12 +75,12 @@
                             </div>
                           
                         </div>
-                        <form method="POST" action="{{ route('logout') }}" class="inline">
+                        <!-- <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold transition-all shadow-md shadow-rose-600/10">
                                 <i class="fa-solid fa-sign-out mr-1"></i> Sign Out
                             </button>
-                        </form>
+                        </form> -->
                     @else
                         <a href="/login" class="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold rounded-lg text-sm transition-all shadow-md shadow-emerald-700/20">
                             <i class="fa-solid fa-sign-in mr-1.5"></i> Admin Sign In

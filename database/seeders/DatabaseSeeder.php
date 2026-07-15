@@ -124,6 +124,16 @@ class DatabaseSeeder extends Seeder
             'updated_at' => now(),
         ]);
 
+        // System Admin (for quick testing)
+        DB::table('users')->insert([
+            'username' => 'System Admin',
+            'state' => 'admin',
+            'password' => Hash::make('admin'),
+            'usertypeId' => 1,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
         // State Users
         foreach ($states as $state) {
             DB::table('users')->insert([

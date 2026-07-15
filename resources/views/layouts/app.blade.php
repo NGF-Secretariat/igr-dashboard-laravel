@@ -55,13 +55,14 @@
 
                 <!-- Navigation Desk -->
                 <nav class="hidden xl:flex space-x-1">
-                    <a href="/" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('/') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">Home</a>
+                    @auth
                     <a href="/group-explorer" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('group-explorer*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">Group Explorer</a>
                     <a href="/state-explorer" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('state-explorer*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">State Explorer</a>
                     <a href="/states-igr" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('states-igr*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">States' IGR</a>
                     <a href="/faac" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('faac*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">FAAC</a>
                     <a href="/trr" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('trr') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">TRR</a>
                     <a href="/trr-analysis" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('trr-analysis*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">TRR Analytics</a>
+                    @endauth
                 </nav>
 
                 <!-- Auth / Controls -->
@@ -69,16 +70,11 @@
                     @auth
                         <div class="flex items-center gap-3">
                             <div class="text-right">
-                                <span class="block text-xs font-semibold text-slate-800 leading-tight">Welcome, {{ Auth::user()->username }}</span>
+                                <span class="block text-xs font-semibold text-slate-800 leading-tight">{{ Auth::user()->username }}</span>
                                 <span class="block text-[10px] text-slate-400 font-medium">{{ Auth::user()->state }} Role</span>
                             </div>
-                            <div class="h-9 w-9 rounded-lg bg-emerald-100 flex items-center justify-center text-emerald-800 font-bold text-sm">
-                                {{ substr(Auth::user()->state, 0, 2) }}
-                            </div>
+                          
                         </div>
-                        <a href="/admin" class="px-4 py-2 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-xs font-semibold transition-all">
-                            <i class="fa-solid fa-gauge mr-1"></i> Admin Panel
-                        </a>
                         <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold transition-all shadow-md shadow-rose-600/10">
@@ -104,12 +100,14 @@
         <!-- Mobile Navigation Menu -->
         <div class="hidden xl:hidden bg-white border-t border-slate-200 py-3 px-4 space-y-1 shadow-inner" id="mobileMenu">
             <a href="/" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">Home</a>
+            @auth
             <a href="/group-explorer" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">Group Explorer</a>
             <a href="/state-explorer" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">State Explorer</a>
             <a href="/states-igr" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">States' IGR</a>
             <a href="/faac" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">FAAC</a>
             <a href="/trr" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">TRR</a>
             <a href="/trr-analysis" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">TRR Analytics</a>
+            @endauth
             
             <div class="border-t border-slate-200 my-2 pt-2"></div>
             
@@ -119,9 +117,6 @@
                     <span class="block text-xs text-slate-400 font-medium">{{ Auth::user()->state }} Role</span>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
-                    <a href="/admin" class="w-full text-center px-4 py-2 border border-emerald-600 text-emerald-700 hover:bg-emerald-50 rounded-lg text-sm font-semibold transition-all">
-                        Admin Panel
-                    </a>
                     <form method="POST" action="{{ route('logout') }}" class="w-full">
                         @csrf
                         <button type="submit" class="w-full px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-sm font-semibold transition-all">

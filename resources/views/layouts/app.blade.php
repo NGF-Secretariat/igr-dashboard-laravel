@@ -45,8 +45,8 @@
                     <a href="/" class="flex items-center gap-3">
                          <img src="{{ asset('images/logo.png') }}" alt="NGF Logo" class="h-12 w-auto object-contain">
                         <div>
-                            <span class="block text-lg font-bold text-slate-900 tracking-tight leading-tight">IGR </span>
-                            <span class="block text-[10px] font-semibold text-emerald-600 uppercase tracking-widest leading-none">Dashboard</span>
+                            <span class="block text-lg font-bold text-slate-900 tracking-tight leading-tight">IGR Dashbord </span>
+                            <!-- <span class="block text-[10px] font-semibold text-emerald-600 uppercase tracking-widest leading-none">Dashboard</span> -->
                         </div>
                     </a>
                 </div>

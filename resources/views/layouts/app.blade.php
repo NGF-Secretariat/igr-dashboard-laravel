@@ -43,12 +43,10 @@
                 <!-- Logo & Brand -->
                 <div class="flex items-center gap-3">
                     <a href="/" class="flex items-center gap-3">
-                        <div class="h-12 w-12 emerald-gradient rounded-xl flex items-center justify-center shadow-md shadow-emerald-700/20">
-                            <i class="fa-solid fa-chart-line text-white text-xl"></i>
-                        </div>
+                         <img src="{{ asset('images/logo.png') }}" alt="NGF Logo" class="h-12 w-auto object-contain">
                         <div>
-                            <span class="block text-lg font-bold text-slate-900 tracking-tight leading-tight">NGF IGR Dashboard</span>
-                            <span class="block text-[10px] font-semibold text-emerald-600 uppercase tracking-widest leading-none">Nigeria Governors' Forum</span>
+                            <span class="block text-lg font-bold text-slate-900 tracking-tight leading-tight">IGR </span>
+                            <span class="block text-[10px] font-semibold text-emerald-600 uppercase tracking-widest leading-none">Dashboard</span>
                         </div>
                     </a>
                 </div>

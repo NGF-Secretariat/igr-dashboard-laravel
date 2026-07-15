@@ -10,10 +10,10 @@
     
     <div class="relative z-10 px-8 py-16 sm:px-12 lg:px-16 flex flex-col lg:flex-row items-center justify-between gap-12">
         <div class="max-w-xl text-left">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-6">
+            <!-- <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 mb-6">
                 <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
                 Official NGF Platform
-            </span>
+            </span> -->
             <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-6 leading-tight">
                 Nigeria Governors' Forum <br>
                 <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">IGR Dashboard</span>

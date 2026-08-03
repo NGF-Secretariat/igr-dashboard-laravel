@@ -54,6 +54,7 @@
                 <!-- Navigation Desk -->
                 <nav class="hidden xl:flex space-x-1">
                     @auth
+                    <a href="/admin" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('admin*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">Admin Dashboard</a>
                     <a href="/group-explorer" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('group-explorer*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">Group Explorer</a>
                     <a href="/state-explorer" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('state-explorer*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">State Explorer</a>
                     <a href="/states-igr" class="px-3 py-2 rounded-lg text-sm font-medium transition-colors {{ Request::is('states-igr*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-600 hover:text-emerald-600 hover:bg-slate-50' }}">States' IGR</a>
@@ -73,12 +74,12 @@
                             </div>
                           
                         </div>
-                        <!-- <form method="POST" action="{{ route('logout') }}" class="inline">
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white rounded-lg text-xs font-semibold transition-all shadow-md shadow-rose-600/10">
                                 <i class="fa-solid fa-sign-out mr-1"></i> Sign Out
                             </button>
-                        </form> -->
+                        </form>
                     @else
                         <a href="/login" class="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-600 text-white font-semibold rounded-lg text-sm transition-all shadow-md shadow-emerald-700/20">
                             <i class="fa-solid fa-sign-in mr-1.5"></i> Admin Sign In
@@ -99,6 +100,7 @@
         <div class="hidden xl:hidden bg-white border-t border-slate-200 py-3 px-4 space-y-1 shadow-inner" id="mobileMenu">
             <a href="/" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">Home</a>
             @auth
+            <a href="/admin" class="block px-3 py-2 rounded-lg text-base font-medium {{ Request::is('admin*') ? 'text-emerald-700 bg-emerald-50' : 'text-slate-700 hover:text-emerald-700 hover:bg-emerald-50' }}">Admin Dashboard</a>
             <a href="/group-explorer" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">Group Explorer</a>
             <a href="/state-explorer" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">State Explorer</a>
             <a href="/states-igr" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:text-emerald-700 hover:bg-emerald-50">States' IGR</a>

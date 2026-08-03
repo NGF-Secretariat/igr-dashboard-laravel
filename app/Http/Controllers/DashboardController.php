@@ -21,7 +21,7 @@ class DashboardController extends Controller
         // 1. Tax Administration (survey table)
         $survey = DB::table('survey')
             ->where('year', $year)
-            ->where('quarter', $quarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($stateName, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $stateName);
             })
@@ -30,7 +30,7 @@ class DashboardController extends Controller
         // 2. Tax Procedures (survey1 table)
         $survey1 = DB::table('survey1')
             ->where('year', $year)
-            ->where('quarter', $quarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($stateName, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $stateName);
             })
@@ -39,7 +39,7 @@ class DashboardController extends Controller
         // 3. Tax Processing (survey2 table)
         $survey2 = DB::table('survey2')
             ->where('year', $year)
-            ->where('quarter', $quarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($stateName, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $stateName);
             })
@@ -48,7 +48,7 @@ class DashboardController extends Controller
         // 4. Tax Enforcement (survey3 table)
         $survey3 = DB::table('survey3')
             ->where('year', $year)
-            ->where('quarter', $quarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($stateName, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $stateName);
             })
@@ -212,28 +212,28 @@ class DashboardController extends Controller
 
         $survey = DB::table('survey')
             ->where('year', $selectedYear)
-            ->where('quarter', $selectedQuarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($selectedState, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $selectedState);
             })->first();
 
         $survey1 = DB::table('survey1')
             ->where('year', $selectedYear)
-            ->where('quarter', $selectedQuarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($selectedState, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $selectedState);
             })->first();
 
         $survey2 = DB::table('survey2')
             ->where('year', $selectedYear)
-            ->where('quarter', $selectedQuarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($selectedState, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $selectedState);
             })->first();
 
         $survey3 = DB::table('survey3')
             ->where('year', $selectedYear)
-            ->where('quarter', $selectedQuarter)
+            ->where('quarter', 'All Quarter')
             ->where(function($q) use ($selectedState, $sessionUser) {
                 $q->where('mysession', $sessionUser)->orWhere('mysession', $selectedState);
             })->first();

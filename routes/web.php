@@ -4,6 +4,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\AuthController;
 
+use App\Http\Controllers\SurveyController;
+
 // Public Routes
 Route::get('/', function () {
     return view('welcome');
@@ -26,9 +28,16 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/trr', [DashboardController::class, 'trr']);
     Route::get('/trr-analysis', [DashboardController::class, 'trrAnalysis']);
     
-    Route::get('/admin', function () {
-        return view('admin');
-    });
+    // Survey routes
+    Route::get('/admin/survey', [SurveyController::class, 'showSurvey'])->name('admin.survey');
+    Route::post('/admin/survey', [SurveyController::class, 'saveSurvey'])->name('admin.survey.save');
+    
+    // Annex routes
+    Route::get('/admin/annex', [SurveyController::class, 'showAnnex'])->name('admin.annex');
+    Route::post('/admin/annex', [SurveyController::class, 'saveAnnex'])->name('admin.annex.save');
+
+    Route::get('/admin', [SurveyController::class, 'adminDashboard'])->name('admin');
 });
+
 
 

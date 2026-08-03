@@ -22,12 +22,21 @@
                 An interactive framework designed to track, analyze, and optimize Internally Generated Revenue (IGR) across Nigeria's 36 States and the Federal Capital Territory. Assess tax environments, monitor reforms, and share commendable practices.
             </p>
             <div class="flex flex-wrap gap-4">
-                <a href="/group-explorer" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/20 transition-all">
-                    Explore Geopolitical Rankings
-                </a>
-                <a href="#about" class="px-6 py-3 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold rounded-xl transition-all">
-                    Learn More
-                </a>
+                @auth
+                    <a href="/admin" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-gauge"></i> Go to Admin Dashboard
+                    </a>
+                    <a href="/group-explorer" class="px-6 py-3 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold rounded-xl transition-all">
+                        Explore Geopolitical Rankings
+                    </a>
+                @else
+                    <a href="/group-explorer" class="px-6 py-3 bg-emerald-500 hover:bg-emerald-400 text-white font-semibold rounded-xl shadow-lg shadow-emerald-500/20 transition-all">
+                        Explore Geopolitical Rankings
+                    </a>
+                    <a href="/login" class="px-6 py-3 bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 font-semibold rounded-xl transition-all flex items-center gap-1.5">
+                        <i class="fa-solid fa-sign-in"></i> Admin Sign In
+                    </a>
+                @endauth
             </div>
         </div>
 

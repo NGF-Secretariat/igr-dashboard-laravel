@@ -79,7 +79,7 @@
                         <div class="h-9 w-9 bg-emerald-50 text-emerald-700 rounded-lg flex items-center justify-center mb-3">
                             <i class="fa-solid fa-cloud-arrow-up text-sm"></i>
                         </div>
-                        <h4 class="font-bold text-slate-800 text-sm mb-1">Monthly Revenue Annex</h4>
+                        <h4 class="font-bold text-slate-800 text-sm mb-1">Monthly Revenue</h4>
                         <p class="text-xs text-slate-400 leading-relaxed mb-3">Enter or upload your monthly statutory PAYE, WHT, and MDA revenue totals.</p>
                         <a href="{{ route('admin.annex') }}" class="text-xs font-semibold text-emerald-600 hover:underline">Submit Metrics <i class="fa-solid fa-arrow-right ml-1"></i></a>
                     </div>

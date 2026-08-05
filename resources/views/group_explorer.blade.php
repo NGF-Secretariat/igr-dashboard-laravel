@@ -10,24 +10,15 @@
 
 <!-- Filters Panel -->
 <div class="glass-panel rounded-2xl p-6 mb-8 shadow-sm">
-    <form method="GET" action="/group-explorer" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+    <form method="GET" action="/group-explorer" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
         <div>
             <label for="zone" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Geopolitical Zone</label>
             <select name="zone" id="zone" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="" disabled>---select zone ---</option>
+                <option value="national" {{ $selectedZoneId === 'national' ? 'selected' : '' }}>National</option>
                 @foreach($zones as $zone)
                     <option value="{{ $zone->zoneId }}" {{ $selectedZoneId == $zone->zoneId ? 'selected' : '' }}>
                         {{ $zone->zoneName }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-        
-        <div>
-            <label for="quarter" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Quarter</label>
-            <select name="quarter" id="quarter" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                @foreach($quarters as $q)
-                    <option value="{{ $q->quarter }}" {{ $selectedQuarter == $q->quarter ? 'selected' : '' }}>
-                        {{ $q->quarter }}
                     </option>
                 @endforeach
             </select>
@@ -56,7 +47,7 @@
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-6">
     <div>
         <h3 class="text-xl font-bold text-slate-900">{{ $selectedZone->zoneName }} Zone Rankings</h3>
-        <p class="text-xs text-slate-500">Showing comparisons for {{ $selectedQuarter }} | Year {{ $selectedYear }}</p>
+        <p class="text-xs text-slate-500">Showing comparisons for Year {{ $selectedYear }}</p>
     </div>
 </div>
 
@@ -89,7 +80,7 @@
                             </span>
                         </td>
                         <td class="py-4 px-6 font-semibold text-slate-900 text-sm">
-                            <a href="/state-explorer?state={{ $rank['stateName'] }}&quarter={{ $selectedQuarter }}&year={{ $selectedYear }}" class="text-emerald-700 hover:text-emerald-600 hover:underline">
+                            <a href="/state-explorer?state={{ $rank['stateName'] }}&year={{ $selectedYear }}" class="text-emerald-700 hover:text-emerald-600 hover:underline">
                                 {{ $rank['stateName'] }}
                             </a>
                         </td>
@@ -111,7 +102,7 @@
                 @empty
                     <tr>
                         <td colspan="8" class="py-8 text-center text-slate-400 text-sm font-medium">
-                            No records found for this zone, quarter, and year combination.
+                            No records found for this zone and year combination.
                         </td>
                     </tr>
                 @endforelse

@@ -56,39 +56,97 @@ class DashboardController extends Controller
 
         // Scores calculation (percentage of positive/yes responses)
         $adminScore = 0;
+        $orgScore = 0;
+        $budgetScore = 0;
+        $staffScore = 0;
+        $outreachScore = 0;
+
         if ($survey) {
-            $yesFields = [
+            $orgFields = [
                 'sbirs_mship_top', 'sbirs_mship_toplus', 'ext_rep', 'ext_govt', 
-                'sbirs_policy', 'nature_por', 'sbirs_scf', 'sbirs_sha', 
-                'sbirs_is', 'cap_cost_cov', 'tax_staff', 'capacity_building', 
-                'attended_training', 'perform_app', 'field_report', 'standardrpt_format', 
-                'function_website', 'tax_guide', 'tax_ret_form', 'tax_calc', 
-                'tax_reg_pack', 'field_off_add', 'contact_help'
+                'sbirs_policy', 'nature_por', 'sbirs_scf', 'sbirs_sha'
             ];
-            $yesCount = 0;
-            foreach ($yesFields as $field) {
+            $budgetFields = [
+                'sbirs_is', 'cap_cost_cov'
+            ];
+            $staffFields = [
+                'tax_staff', 'capacity_building', 'attended_training', 'perform_app'
+            ];
+            $outreachFields = [
+                'field_report', 'standardrpt_format', 'function_website', 'tax_guide', 
+                'tax_ret_form', 'tax_calc', 'tax_reg_pack', 'field_off_add', 'contact_help'
+            ];
+
+            $orgYes = 0;
+            foreach ($orgFields as $field) {
                 if (isset($survey->$field) && in_array(strtolower($survey->$field), ['yes', 'autonomous'])) {
-                    $yesCount++;
+                    $orgYes++;
                 }
             }
+            $orgScore = count($orgFields) > 0 ? ($orgYes / count($orgFields)) * 100 : 0;
+
+            $budgetYes = 0;
+            foreach ($budgetFields as $field) {
+                if (isset($survey->$field) && in_array(strtolower($survey->$field), ['yes', 'autonomous'])) {
+                    $budgetYes++;
+                }
+            }
+            $budgetScore = count($budgetFields) > 0 ? ($budgetYes / count($budgetFields)) * 100 : 0;
+
+            $staffYes = 0;
+            foreach ($staffFields as $field) {
+                if (isset($survey->$field) && in_array(strtolower($survey->$field), ['yes', 'autonomous'])) {
+                    $staffYes++;
+                }
+            }
+            $staffScore = count($staffFields) > 0 ? ($staffYes / count($staffFields)) * 100 : 0;
+
+            $outreachYes = 0;
+            foreach ($outreachFields as $field) {
+                if (isset($survey->$field) && in_array(strtolower($survey->$field), ['yes', 'autonomous'])) {
+                    $outreachYes++;
+                }
+            }
+            $outreachScore = count($outreachFields) > 0 ? ($outreachYes / count($outreachFields)) * 100 : 0;
+
+            $yesFields = array_merge($orgFields, $budgetFields, $staffFields, $outreachFields);
+            $yesCount = $orgYes + $budgetYes + $staffYes + $outreachYes;
             $adminScore = count($yesFields) > 0 ? ($yesCount / count($yesFields)) * 100 : 0;
         }
 
         $procScore = 0;
+        $procRegTinScore = 0;
+        $procEfficiencyScore = 0;
+
         if ($survey1) {
-            $yesFields = [
+            $regTinFields = [
                 'tin_captured', 'reg_pack', 'new_tax', 'standard_form', 'avail_public', 
-                'guidance', 'avail_online', 'sbirs_assessment', 'self_assessment', 
-                'self_assesscover', 'desk_guide', 'object_right', 'doc_appeal', 
-                'make_assess', 'taxpayer_engage', 'target_setting', 'pit_rates', 
-                'validity', 'have_tin'
+                'guidance', 'avail_online', 'make_assess', 'taxpayer_engage', 'target_setting', 
+                'pit_rates', 'have_tin'
             ];
-            $yesCount = 0;
-            foreach ($yesFields as $field) {
+            $efficiencyFields = [
+                'sbirs_assessment', 'self_assessment', 'self_assesscover', 'desk_guide', 
+                'object_right', 'doc_appeal', 'validity'
+            ];
+
+            $regTinYes = 0;
+            foreach ($regTinFields as $field) {
                 if (isset($survey1->$field) && strtolower($survey1->$field) === 'yes') {
-                    $yesCount++;
+                    $regTinYes++;
                 }
             }
+            $procRegTinScore = count($regTinFields) > 0 ? ($regTinYes / count($regTinFields)) * 100 : 0;
+
+            $efficiencyYes = 0;
+            foreach ($efficiencyFields as $field) {
+                if (isset($survey1->$field) && strtolower($survey1->$field) === 'yes') {
+                    $efficiencyYes++;
+                }
+            }
+            $procEfficiencyScore = count($efficiencyFields) > 0 ? ($efficiencyYes / count($efficiencyFields)) * 100 : 0;
+
+            $yesFields = array_merge($regTinFields, $efficiencyFields);
+            $yesCount = $regTinYes + $efficiencyYes;
             $procScore = count($yesFields) > 0 ? ($yesCount / count($yesFields)) * 100 : 0;
         }
 
@@ -115,18 +173,61 @@ class DashboardController extends Controller
         }
 
         $enforceScore = 0;
+        $enforceAuditScore = 0;
+        $enforceAwarenessScore = 0;
+        $enforceComplaintsScore = 0;
+        $enforceDoubleTaxScore = 0;
+
         if ($survey3) {
-            $yesFields = [
+            $enforceAuditFields = [
                 'taxpayer_audit', 'hnwi_unit', 'hnwi_id', 'hnwi_action', 'sirs_lead', 
-                'agency_coop', 'tin_tcc', 'debt_enforce', 'court_enforce', 'taxpayer_aware', 
-                'tax_edu', 'servicom', 'sjtb_functioning', 'trained_auditor', 'vaids_unit'
+                'agency_coop', 'tin_tcc', 'debt_enforce', 'court_enforce', 'trained_auditor', 
+                'vaids_unit'
             ];
-            $yesCount = 0;
-            foreach ($yesFields as $field) {
+            $enforceAwarenessFields = [
+                'taxpayer_aware', 'tax_edu'
+            ];
+            $enforceComplaintsFields = [
+                'servicom'
+            ];
+            $enforceDoubleTaxFields = [
+                'sjtb_functioning'
+            ];
+
+            $auditYes = 0;
+            foreach ($enforceAuditFields as $field) {
                 if (isset($survey3->$field) && strtolower($survey3->$field) === 'yes') {
-                    $yesCount++;
+                    $auditYes++;
                 }
             }
+            $enforceAuditScore = count($enforceAuditFields) > 0 ? ($auditYes / count($enforceAuditFields)) * 100 : 0;
+
+            $awarenessYes = 0;
+            foreach ($enforceAwarenessFields as $field) {
+                if (isset($survey3->$field) && strtolower($survey3->$field) === 'yes') {
+                    $awarenessYes++;
+                }
+            }
+            $enforceAwarenessScore = count($enforceAwarenessFields) > 0 ? ($awarenessYes / count($enforceAwarenessFields)) * 100 : 0;
+
+            $complaintsYes = 0;
+            foreach ($enforceComplaintsFields as $field) {
+                if (isset($survey3->$field) && strtolower($survey3->$field) === 'yes') {
+                    $complaintsYes++;
+                }
+            }
+            $enforceComplaintsScore = count($enforceComplaintsFields) > 0 ? ($complaintsYes / count($enforceComplaintsFields)) * 100 : 0;
+
+            $doubleTaxYes = 0;
+            foreach ($enforceDoubleTaxFields as $field) {
+                if (isset($survey3->$field) && strtolower($survey3->$field) === 'yes') {
+                    $doubleTaxYes++;
+                }
+            }
+            $enforceDoubleTaxScore = count($enforceDoubleTaxFields) > 0 ? ($doubleTaxYes / count($enforceDoubleTaxFields)) * 100 : 0;
+
+            $yesFields = array_merge($enforceAuditFields, $enforceAwarenessFields, $enforceComplaintsFields, $enforceDoubleTaxFields);
+            $yesCount = $auditYes + $awarenessYes + $complaintsYes + $doubleTaxYes;
             $enforceScore = count($yesFields) > 0 ? ($yesCount / count($yesFields)) * 100 : 0;
         }
 
@@ -134,9 +235,19 @@ class DashboardController extends Controller
 
         return [
             'admin' => round($adminScore, 2),
+            'admin_org' => round($orgScore, 2),
+            'admin_budget' => round($budgetScore, 2),
+            'admin_staff' => round($staffScore, 2),
+            'admin_outreach' => round($outreachScore, 2),
             'procedure' => round($procScore, 2),
+            'proc_reg_tin' => round($procRegTinScore, 2),
+            'proc_efficiency' => round($procEfficiencyScore, 2),
             'processing' => round($processScore, 2),
             'enforcement' => round($enforceScore, 2),
+            'enforce_audit' => round($enforceAuditScore, 2),
+            'enforce_awareness' => round($enforceAwarenessScore, 2),
+            'enforce_complaints' => round($enforceComplaintsScore, 2),
+            'enforce_double_tax' => round($enforceDoubleTaxScore, 2),
             'overall' => round($overallScore, 2),
         ];
     }
@@ -150,11 +261,15 @@ class DashboardController extends Controller
         $quarters = Quarter::all();
         $years = NgfYear::orderBy('year', 'desc')->get();
 
-        $selectedZoneId = $request->input('zone', $zones->first()->zoneId ?? 1);
+        $selectedZoneId = $request->input('zone', 'national');
         $selectedQuarter = $request->input('quarter', 'Quarter 1');
         $selectedYear = $request->input('year', '2017');
 
-        $statesInZone = State::where('zoneId', $selectedZoneId)->get();
+        if ($selectedZoneId === 'national') {
+            $statesInZone = State::all();
+        } else {
+            $statesInZone = State::where('zoneId', $selectedZoneId)->get();
+        }
 
         $rankings = [];
         foreach ($statesInZone as $state) {
@@ -186,7 +301,14 @@ class DashboardController extends Controller
             $rank['position'] = $index + 1;
         }
 
-        $selectedZone = Zone::find($selectedZoneId);
+        if ($selectedZoneId === 'national') {
+            $selectedZone = (object)[
+                'zoneId' => 'national',
+                'zoneName' => 'National'
+            ];
+        } else {
+            $selectedZone = Zone::find($selectedZoneId);
+        }
 
         return view('group_explorer', compact(
             'zones', 'quarters', 'years', 

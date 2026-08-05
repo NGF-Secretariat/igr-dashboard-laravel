@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Monthly Revenue Annex - NGF IGR Dashboard')
+@section('title', 'Monthly Revenue - NGF IGR Dashboard')
 
 @section('content')
 
@@ -13,7 +13,7 @@
                     <i class="fa-solid fa-cloud-arrow-up text-xl"></i>
                 </div>
                 <div>
-                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Monthly Revenue Annex</h2>
+                    <h2 class="text-2xl font-bold text-slate-900 tracking-tight">Monthly Revenue</h2>
                     <p class="text-xs text-slate-400">Start a new monthly revenue metrics submission or edit an existing response.</p>
                 </div>
             </div>
@@ -54,7 +54,7 @@
     <!-- Full Form View -->
     <div class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">Monthly Revenue Annex ({{ $selectedMonth }} {{ $selectedYear }})</h1>
+            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight mb-2">Monthly Revenue ({{ $selectedMonth }} {{ $selectedYear }})</h1>
             <p class="text-sm text-slate-500">Provide monthly statutory, PAYE, WHT, and MDA revenue metrics for your state.</p>
         </div>
         <div class="flex gap-2 self-start">

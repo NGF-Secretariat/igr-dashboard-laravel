@@ -10,24 +10,13 @@
 
 <!-- Filters Panel -->
 <div class="glass-panel rounded-2xl p-6 mb-8 shadow-sm">
-    <form method="GET" action="/state-explorer" class="grid grid-cols-1 sm:grid-cols-4 gap-4 items-end">
+    <form method="GET" action="/state-explorer" class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
         <div>
             <label for="state" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Select State</label>
             <select name="state" id="state" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
                 @foreach($states as $st)
                     <option value="{{ $st->stateName }}" {{ $selectedState == $st->stateName ? 'selected' : '' }}>
                         {{ $st->stateName }}
-                    </option>
-                @endforeach
-            </select>
-        </div>
-        
-        <div>
-            <label for="quarter" class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Quarter</label>
-            <select name="quarter" id="quarter" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                @foreach($quarters as $q)
-                    <option value="{{ $q->quarter }}" {{ $selectedQuarter == $q->quarter ? 'selected' : '' }}>
-                        {{ $q->quarter }}
                     </option>
                 @endforeach
             </select>
@@ -97,48 +86,25 @@
     
     <!-- Tab 1: Tax Administration -->
     <div id="panel-admin" class="space-y-6">
-        <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-shield-halved mr-2 text-emerald-600"></i> Tax Administration & Infrastructure</h3>
+        <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-shield-halved mr-2 text-emerald-600"></i> Tax Administration</h3>
+        
         @if($survey)
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Autonomous SBIRS Structure</span>
-                    <span class="font-bold text-slate-800">{{ $survey->sbirs_gov ?: 'N/A' }}</span>
+            <div class="grid grid-cols-1 gap-y-4 max-w-4xl">
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Organisational and Institutional Arrangements</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['admin_org'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Governing Board Meetings</span>
-                    <span class="font-bold text-slate-800">{{ $survey->sbirs_meet ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Availability and Sufficiency of IRS Budget</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['admin_budget'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Total Core Tax Staff</span>
-                    <span class="font-bold text-slate-800">{{ $survey->core_tax ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Salary Incentives, IRS Staff Skills and Training Levels</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['admin_staff'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Total Support Staff</span>
-                    <span class="font-bold text-slate-800">{{ $survey->support_role ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Field Offices Count</span>
-                    <span class="font-bold text-slate-800">{{ $survey->num_offices ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Internet Connectivity in Offices</span>
-                    <span class="font-bold text-slate-800">{{ $survey->internet == '1' ? 'Yes' : 'No' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Functional Website Available</span>
-                    <span class="font-bold text-slate-800">{{ $survey->function_website ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Tax Guide / Calculators on Website</span>
-                    <span class="font-bold text-slate-800">{{ $survey->tax_guide == 'Yes' ? 'Yes' : 'No' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Standardized Reporting Formats</span>
-                    <span class="font-bold text-slate-800">{{ $survey->standardrpt_format ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Funding Mechanism</span>
-                    <span class="font-bold text-slate-800">{{ $survey->sbirs_fund ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">SBIRS Outreach in Districts (No of Tax Offices)</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['admin_outreach'] }}%</span>
                 </div>
             </div>
             @if($survey->comment)
@@ -154,40 +120,16 @@
 
     <!-- Tab 2: Tax Procedures -->
     <div id="panel-procedures" class="space-y-6 hidden">
-        <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-list-check mr-2 text-emerald-600"></i> Taxpayer Registration & Guidance</h3>
+        <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-list-check mr-2 text-emerald-600"></i> Tax Procedures (Registration, Filling, Assessment and Payment)</h3>
         @if($survey1)
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">TIN Captured / Maintained</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->tin_captured ?: 'N/A' }}</span>
+            <div class="grid grid-cols-1 gap-y-4 max-w-4xl">
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Tax registration using Unified Tax Identification Number (TIN)</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['proc_reg_tin'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">TIN Update Frequency</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->tin_often_updated ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Self Assessment Allowed</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->self_assessment ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Registered Taxpayers Count</span>
-                    <span class="font-bold text-slate-800">{{ number_format((double)$survey1->num_reg_taxpayer) ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Standard Forms Used</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->standard_form ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Forms Available Online</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->avail_online ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Written Guidance Material Available</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->guidance ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Objection Rights Displayed</span>
-                    <span class="font-bold text-slate-800">{{ $survey1->object_right ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Efficiency of Tax Collection Method (BoJ by Tax Officers v Self- assessment)</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['proc_efficiency'] }}%</span>
                 </div>
             </div>
         @else
@@ -197,40 +139,12 @@
 
     <!-- Tab 3: Tax Processing -->
     <div id="panel-processing" class="space-y-6 hidden">
-        <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-server mr-2 text-emerald-600"></i> Collection Channels & Audits</h3>
+        <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-server mr-2 text-emerald-600"></i> Tax Processing (Manual v Automated)</h3>
         @if($survey2)
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Central Processing Platform</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->central_platform ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Automated Payments Enabled</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->auto_platform ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Real-Time Access to Records</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->realtime_acc ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Uses Consultants for Collections</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->use_consultant ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Exclusive Collection Agents Allowed</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->exclu_agent ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">MDA Collections Collated</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->collate_mda_levies ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">LGA Collections Collated</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->collate_lga_levies ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Audited Financial Accounts</span>
-                    <span class="font-bold text-slate-800">{{ $survey2->payment_audit ?: 'N/A' }}</span>
+            <div class="grid grid-cols-1 gap-y-4 max-w-4xl">
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Tax payment (cash paid to tax officers versus Bank and electronic payment)</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['processing'] }}%</span>
                 </div>
             </div>
         @else
@@ -242,42 +156,22 @@
     <div id="panel-enforcement" class="space-y-6 hidden">
         <h3 class="text-lg font-bold text-slate-800 border-b border-slate-100 pb-3"><i class="fa-solid fa-gavel mr-2 text-emerald-600"></i> Enforcement Actions & Compliance</h3>
         @if($survey3)
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-4">
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">HNWI Desk Established</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->hnwi_unit ?: 'N/A' }}</span>
+            <div class="grid grid-cols-1 gap-y-4 max-w-4xl">
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Capacity for Taxpayer Audits</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['enforce_audit'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Active HNWI Audits</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->hnwi_action ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Tax Awareness</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['enforce_awareness'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Inter-Agency Data Cooperations</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->agency_coop ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Complaints</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['enforce_complaints'] }}%</span>
                 </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Mandatory TIN for TCC</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->tin_tcc ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Debt Enforcement Actions</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->debt_enforce ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Court Cases Handled</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->case_handled ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Dedicated VAIDS Unit</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->vaids_unit ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">Servicom Desk Active</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->servicom ?: 'N/A' }}</span>
-                </div>
-                <div class="flex justify-between border-b border-slate-100 py-2.5 text-sm">
-                    <span class="text-slate-500">State Joint Tax Board (SJTB) active</span>
-                    <span class="font-bold text-slate-800">{{ $survey3->sjtb_functioning ?: 'N/A' }}</span>
+                <div class="flex justify-between items-center border-b border-slate-150 py-3 text-sm">
+                    <span class="text-slate-600 font-semibold">Double Taxation</span>
+                    <span class="font-bold text-emerald-800 bg-emerald-50 px-3 py-1 rounded-lg border border-emerald-100 text-base">{{ $scores['enforce_double_tax'] }}%</span>
                 </div>
             </div>
             
